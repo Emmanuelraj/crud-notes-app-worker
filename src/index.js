@@ -17,7 +17,7 @@ async function startWorker() {
       if (result && result.element) {
         const job = JSON.parse(result.element);
 
-        console.log("📩 Received Job:", job);
+        console.log("📩 Received Job :", job);
 
         // Simulate processing
         await new Promise(resolve => setTimeout(resolve, 1000));
