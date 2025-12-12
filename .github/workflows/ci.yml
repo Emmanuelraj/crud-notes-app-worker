@@ -1,0 +1,48 @@
+name: CI/CD Pipeline
+
+# Trigger on push to main and PRs targeting main
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 22]
+
+    steps:
+      # 1️⃣ Checkout the repo
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2️⃣ Setup Node
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      # 3️⃣ Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+   
+      # 5️⃣ Run tests (placeholder)
+      - name: Run Tests
+        run: echo "No tests yet"
+
+      # 6️⃣ Trigger Render deploy
+      - name: Deploy to Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          curl -X POST \
+          -H "Authorization: Bearer $RENDER_API_KEY" \
+          -H "Content-Type: application/json" \
+          -d '{"serviceId": "srv-"}' \
+          https://api.render.com/v1/services/srv-/deploys
