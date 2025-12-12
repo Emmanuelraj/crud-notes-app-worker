@@ -44,5 +44,5 @@ jobs:
           curl -X POST \
           -H "Authorization: Bearer $RENDER_API_KEY" \
           -H "Content-Type: application/json" \
-          -d '{"serviceId": "srv-"}' \
-          https://api.render.com/v1/services/srv-/deploys
+          -d '{"serviceId": "srv-d4tvhvfpm1nc73cf05qg"}' \
+          https://api.render.com/v1/services/srv-d4tvhvfpm1nc73cf05qg/deploys

@@ -1,26 +1,34 @@
-import client from "./redis-client.js";
-import dotenv from "dotenv";
+const { initRedis } = require("./redis-client");
+const dotenv = require("dotenv");
 
 dotenv.config();
 
-async function worker() {
-  console.log("👷 Worker started. Waiting for jobs...");
+async function startWorker() {
+  try {
+    // Initialize Redis client
+    const client = await initRedis();
 
-  while (true) {
-    // BLPOP returns an object: { key: "...", element: "..." }
-    const result = await client.blPop(process.env.REDIS_QUEUE, 0);
+    console.log("👷 Worker started. Waiting for jobs...");
 
-    if (result && result.element) {
-      const job = JSON.parse(result.element);
+    while (true) {
+      // BLPOP returns an object: { key: "...", element: "..." }
+      const result = await client.blPop(process.env.REDIS_QUEUE, 0);
 
-      console.log("📩 Received Job:", job);
+      if (result && result.element) {
+        const job = JSON.parse(result.element);
 
-      // Simulate processing
-      await new Promise(resolve => setTimeout(resolve, 1000));
+        console.log("📩 Received Job:", job);
 
-      console.log(`✅ Processed job → ${job.action} Note ID: ${job.noteId}`);
+        // Simulate processing
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        console.log(`✅ Processed job → ${job.action} Note ID: ${job.noteId}`);
+      }
     }
+
+  } catch (err) {
+    console.error("Error starting worker:", err);
   }
 }
 
-worker();
+startWorker();
